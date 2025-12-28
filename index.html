@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Surprise Romantik</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Dancing Script', cursive;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            /* Gradient awal */
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            transition: background 1s ease;
+        }
+
+        body.romantic {
+            background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 50%, #fecfef 100%);
+            /* Gradient romantik */
+        }
+
+        .container {
+            text-align: center;
+            color: white;
+            position: relative;
+            z-index: 10;
+        }
+
+        .question {
+            font-size: 3rem;
+            margin-bottom: 40px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        button {
+            padding: 15px 30px;
+            font-size: 1.5rem;
+            font-family: 'Dancing Script', cursive;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        #yes-btn {
+            background: linear-gradient(45deg, #ff6b6b, #feca57);
+            color: white;
+        }
+
+        #yes-btn:hover {
+            transform: scale(1.1);
+        }
+
+        #no-btn {
+            background: linear-gradient(45deg, #74b9ff, #a29bfe);
+            color: white;
+            position: relative;
+        }
+
+        #no-btn:hover {
+            transform: scale(1.1);
+        }
+
+        /* Animasi bunga jatuh */
+        .flower {
+            position: absolute;
+            top: -50px;
+            font-size: 2rem;
+            animation: fall 3s linear infinite;
+            z-index: 5;
+        }
+
+        @keyframes fall {
+            0% {
+                transform: translateY(-100vh) rotate(0deg);
+            }
+
+            100% {
+                transform: translateY(100vh) rotate(360deg);
+            }
+        }
+
+        /* Teks romantik */
+        .romantic-text {
+            font-size: 2rem;
+            font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+            margin-top: 20px;
+            opacity: 0;
+            animation: fadeIn 2s ease forwards;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        @keyframes fadeIn {
+            to {
+                opacity: 1;
+            }
+        }
+
+        /* Emoji */
+        .emojis {
+            margin-top: 20px;
+            font-size: 3rem;
+            opacity: 0;
+            animation: fadeIn 3s ease 1s forwards;
+        }
+
+        /* Hati berterbangan */
+        .hearts {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .heart {
+            position: absolute;
+            font-size: 2rem;
+            animation: float 4s ease-in-out infinite;
+            opacity: 0.8;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+            }
+
+            100% {
+                transform: translateY(-100vh) rotate(360deg);
+            }
+        }
+
+        /* Teks akhir */
+        .final-text {
+            font-size: 1.2rem;
+            font-family: Arial, Helvetica, sans-serif;
+            margin-top: 20px;
+            opacity: 0;
+            animation: fadeIn 2s ease 4s forwards;
+        }
+
+        /* Responsif untuk telefon */
+        @media (max-width: 768px) {
+            .question {
+                font-size: 2rem;
+            }
+
+            button {
+                padding: 12px 25px;
+                font-size: 1.2rem;
+            }
+
+            .romantic-text {
+                font-size: 1.5rem;
+                font-family: Arial, "Helvetica Neue", Helvetica, sans-serif;
+            }
+
+            .emojis {
+                font-size: 2rem;
+            }
+        }
+
+        /* Sembunyi elemen awal */
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <div id="initial-content">
+            <h1 class="question">sayang minta maaf</h1>
+            <div class="buttons">
+                <button id="yes-btn">YA 💖</button>
+                <button id="no-btn">TIDAK 😤</button>
+            </div>
+        </div>
+        <div id="romantic-content" class="hidden">
+            <p class="romantic-text">sorry ba biy<br>Sayang yang salah,jangan bah marah aku lagi 
+            <br> hebatkan sayang buat website begini 
+        <br> sayang belajar 1malam buat ni bangun lambat 
+    <br> nd sempat oc pagi tdi </p>
+            <div class="emojis">😘 🥰 💕</div>
+            <p class="final-text">I love you ❤️</p>
+        </div>
+    </div>
+
+    <div class="hearts" id="hearts-container"></div>
+
+    <script>
+        const noBtn = document.getElementById('no-btn');
+        const yesBtn = document.getElementById('yes-btn');
+        const initialContent = document.getElementById('initial-content');
+        const romanticContent = document.getElementById('romantic-content');
+        const body = document.body;
+        const heartsContainer = document.getElementById('hearts-container');
+
+        // Fungsi untuk pindah butang TIDAK secara rawak
+        noBtn.addEventListener('click', () => {
+            const container = document.querySelector('.container');
+            const containerRect = container.getBoundingClientRect();
+            const btnRect = noBtn.getBoundingClientRect();
+
+            // Pindah ke posisi rawak dalam container
+            const randomX = Math.random() * (containerRect.width - btnRect.width);
+            const randomY = Math.random() * (containerRect.height - btnRect.height);
+
+            noBtn.style.position = 'absolute';
+            noBtn.style.left = `${randomX}px`;
+            noBtn.style.top = `${randomY}px`;
+        });
+
+        // Fungsi apabila tekan YA
+        yesBtn.addEventListener('click', () => {
+            // Tukar background
+            body.classList.add('romantic');
+
+            // Sembunyi kandungan awal, papar romantik
+            initialContent.classList.add('hidden');
+            romanticContent.classList.remove('hidden');
+
+            // Tambah animasi bunga jatuh
+            for (let i = 0; i < 20; i++) {
+                const flower = document.createElement('div');
+                flower.classList.add('flower');
+                flower.textContent = Math.random() > 0.5 ? '🌸' : '🌹';
+                flower.style.left = `${Math.random() * 100}%`;
+                flower.style.animationDelay = `${Math.random() * 3}s`;
+                document.body.appendChild(flower);
+
+                // Buang bunga selepas animasi
+                setTimeout(() => flower.remove(), 3000);
+            }
+
+            // Tambah hati berterbangan
+            for (let i = 0; i < 15; i++) {
+                const heart = document.createElement('div');
+                heart.classList.add('heart');
+                heart.textContent = '💕';
+                heart.style.left = `${Math.random() * 100}%`;
+                heart.style.animationDelay = `${Math.random() * 4}s`;
+                heartsContainer.appendChild(heart);
+
+                // Buang hati selepas animasi
+                setTimeout(() => heart.remove(), 4000);
+            }
+        });
+    </script>
+</body>
+
+</html>
